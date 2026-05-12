@@ -1,0 +1,194 @@
+:root {
+    --bg: #0f172a;
+    --card: #111c2e;
+    --card2: #0b1220;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --orange: #f59e0b;
+
+    --border: rgba(255,255,255,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #111c2e, var(--bg));
+    color: var(--text);
+}
+
+/* =========================
+   LAYOUT GLOBAL
+========================= */
+
+.app {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: linear-gradient(145deg, var(--card), var(--card2));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--muted);
+}
+
+/* =========================
+   LIGNES BUTTONS
+========================= */
+
+.grid-lines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 10px;
+}
+
+.line-btn {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.line-btn:hover {
+    background: var(--blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   ITEMS (PRODUCTION / HISTO)
+========================= */
+
+.queue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.queue-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.queue-item h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.queue-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* =========================
+   BADGES ET ETATS
+========================= */
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-green {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--green);
+}
+
+.badge-red {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--red);
+}
+
+.badge-orange {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--orange);
+}
+
+/* =========================
+   SCROLL CLEAN (optionnel)
+========================= */
+
+.card {
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.card::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .queue-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
